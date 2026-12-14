@@ -933,7 +933,7 @@
       align-items: center;
       padding: 28px 32px 32px;
       border-top: 1px solid color-mix(in srgb, var(--accent) 30%, var(--border));
-      background: linear-gradient(180deg, var(--accent-soft), transparent 85%);
+      background: color-mix(in srgb, var(--accent-soft) 55%, transparent);
     }
 
     .fd-spot-k {
@@ -1006,6 +1006,31 @@
       margin-top: 8px;
     }
 
+    .fd-spotlight--award { grid-template-columns: 1.15fr 2fr; }
+
+    .fd-mosaic {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr 1fr;
+      grid-template-areas: "p1 s p2" "p1 a p2" "cap cap cap";
+      gap: 12px;
+    }
+
+    .fd-mosaic .m-p1 { grid-area: p1; }
+    .fd-mosaic .m-s { grid-area: s; }
+    .fd-mosaic .m-a { grid-area: a; }
+    .fd-mosaic .m-p2 { grid-area: p2; }
+    .fd-mosaic .fd-photo button { height: 100%; }
+    .fd-mosaic .fd-photo img { height: 100%; }
+    .fd-mosaic .m-p1 img, .fd-mosaic .m-p2 img { aspect-ratio: auto; }
+
+    .fd-mosaic-cap {
+      grid-area: cap;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+    }
+
     .photo-dialog { width: min(980px, calc(100vw - 32px)); }
 
     .photo-full {
@@ -1020,6 +1045,7 @@
     @media (max-width: 1080px) {
       .fd-spotlight { grid-template-columns: 1fr 1fr; }
       .fd-spot-text { grid-column: 1 / -1; }
+      .fd-spotlight--award { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 768px) {
@@ -1028,6 +1054,8 @@
 
     @media (max-width: 480px) {
       .fd-spotlight { grid-template-columns: 1fr; }
+      .fd-mosaic { grid-template-columns: 1fr 1fr; grid-template-areas: "p1 p2" "s s" "a a" "cap cap"; }
+      .fd-mosaic .m-p1 img, .fd-mosaic .m-p2 img { aspect-ratio: 2 / 3; }
     }
 
     .fd-open {
@@ -1587,6 +1615,36 @@
             </span>
           </div>
         </div>
+        <div class="fd-spotlight fd-spotlight--award">
+          <div class="fd-spot-text">
+            <p class="fd-spot-k"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Award</p>
+            <h4 class="fd-spot-title">2nd Runner-up at<br><em>ME Show &amp; Share Q2FY27</em></h4>
+            <p class="fd-spot-desc">I presented FixDrive AI on stage at WD's ME Show &amp; Share Q2FY27, where it won <strong>2nd Runner-up</strong>.</p>
+          </div>
+          <div class="fd-mosaic">
+            <figure class="fd-photo m-p1">
+              <button type="button" data-photo="Explaining FixDrive AI at ME Show &amp; Share Q2FY27">
+                <img src="pic/meshow-mic.webp" alt="Pasit explaining FixDrive AI with a microphone at ME Show &amp; Share Q2FY27" loading="lazy" decoding="async" style="object-position: center 45%" />
+              </button>
+            </figure>
+            <figure class="fd-photo m-s">
+              <button type="button" data-photo="Presenting FixDrive AI at ME Show &amp; Share Q2FY27">
+                <img src="pic/meshow-stage.webp" alt="Pasit presenting FixDrive AI on stage at ME Show &amp; Share Q2FY27" loading="lazy" decoding="async" />
+              </button>
+            </figure>
+            <figure class="fd-photo m-a">
+              <button type="button" data-photo="FixDrive AI won 2nd Runner-up at ME Show &amp; Share Q2FY27">
+                <img src="pic/meshow-award.webp" alt="Pasit receiving the 2nd Runner-up award for FixDrive AI at ME Show &amp; Share Q2FY27" loading="lazy" decoding="async" style="object-position: center 40%" />
+              </button>
+            </figure>
+            <figure class="fd-photo m-p2">
+              <button type="button" data-photo="On stage in front of the audience at ME Show &amp; Share Q2FY27">
+                <img src="pic/meshow-wide.webp" alt="Pasit on stage presenting FixDrive AI to the audience at ME Show &amp; Share Q2FY27" loading="lazy" decoding="async" style="object-position: center 55%" />
+              </button>
+            </figure>
+            <p class="fd-mosaic-cap">On stage and receiving the 2nd Runner-up award · click a photo to enlarge</p>
+          </div>
+        </div>
         <div class="fd-spotlight">
           <div class="fd-spot-text">
             <p class="fd-spot-k"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Highlight</p>
@@ -1604,25 +1662,6 @@
               <img src="pic/elevate-director.webp" alt="Group photo with Senior Director Narongsak Khosee" loading="lazy" decoding="async" style="object-position: center 30%" />
             </button>
             <figcaption>With Senior Director Narongsak Khosee, who took ideas from FixDrive AI to develop further</figcaption>
-          </figure>
-        </div>
-        <div class="fd-spotlight">
-          <div class="fd-spot-text">
-            <p class="fd-spot-k"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Award</p>
-            <h4 class="fd-spot-title">2nd Runner-up at<br><em>ME Show &amp; Share Q2FY27</em></h4>
-            <p class="fd-spot-desc">I presented FixDrive AI on stage at WD's ME Show &amp; Share Q2FY27, where it won <strong>2nd Runner-up</strong>.</p>
-          </div>
-          <figure class="fd-photo">
-            <button type="button" data-photo="Presenting FixDrive AI at ME Show &amp; Share Q2FY27">
-              <img src="pic/meshow-stage.webp" alt="Pasit presenting FixDrive AI on stage at ME Show &amp; Share Q2FY27" loading="lazy" decoding="async" />
-            </button>
-            <figcaption>On stage at ME Show &amp; Share</figcaption>
-          </figure>
-          <figure class="fd-photo">
-            <button type="button" data-photo="FixDrive AI won 2nd Runner-up at ME Show &amp; Share Q2FY27">
-              <img src="pic/meshow-award.webp" alt="Pasit receiving the 2nd Runner-up award for FixDrive AI at ME Show &amp; Share Q2FY27" loading="lazy" decoding="async" style="object-position: center 40%" />
-            </button>
-            <figcaption>Receiving the 2nd Runner-up award</figcaption>
           </figure>
         </div>
       </div>
